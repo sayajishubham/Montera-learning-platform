@@ -1,0 +1,141 @@
+import React from "react";
+import auth from "../assets/Image/desktop-illustration-step-2-x2.webp";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { MdOutlineMail } from "react-icons/md";
+import { FaGoogle } from "react-icons/fa";
+import { FaFacebook } from "react-icons/fa";
+import { FaApple } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { AuthUtils } from "../utils/Auth.utils";
+import { useDispatch } from "react-redux";
+import { UserLoginSuccess } from "../redux/Auth/Auth.reducer";
+function Signin() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [data, setData] = useState({
+    email: "",
+    password: "",
+  });
+  const handleChange = (e) => {
+    setData({ ...data, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await AuthUtils.SignIn(data);
+      if (res?.data?.user) {
+        dispatch(
+          UserLoginSuccess({ user: res?.data?.user, isAdmin: res?.data?.role })
+        );
+        navigate("/");
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  return (
+    <div>
+      <div className="Singup w-[100%] h-[800px] ">
+        <div className="Singup-Contain w-[75%] h-[100%]  m-auto pt-[64px] pb-[64px] flex justify-between">
+          <div className="Singup-left w-[47%] h-[100%]">
+            <img src={auth} alt={auth} srcSet="" className="w-[100%]" />
+          </div>
+          <div className="Singup-Right w-[47%] h-full p-[48px] flex items-center justify-center">
+            <Card className="w-full max-w-md border-none shadow-none">
+              <CardContent>
+                <form className="space-y-6" onSubmit={handleSubmit}>
+                  <div className="text-center">
+                    <h1 className="text-[30px] font-bold text-[#2a2b3f]">
+                      Log in to continue your learning journey
+                    </h1>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      name="email"
+                      placeholder="Email"
+                      onChange={(e) => handleChange(e)}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="password">Password</Label>
+                    <Input
+                      id="password"
+                      type="password"
+                      name="password"
+                      placeholder="Password"
+                      onChange={(e) => handleChange(e)}
+                      required
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    className="w-full bg-[#9147ff] hover:bg-[#7f3deb] text-white p-[25px] rounded-[5px]"
+                  >
+                    <span className="mr-1 text-[16px]">
+                      <MdOutlineMail className="size-[16px]" />
+                    </span>{" "}
+                    Continue
+                  </Button>
+                  <div className="relative text-center text-sm text-muted-foreground">
+                    <span className="bg-background px-2 z-10 relative">
+                      Other sign up options
+                    </span>
+                    <div className="absolute top-1/2 w-full border-t border-gray-300 z-0 left-0" />
+                  </div>
+                  <div className="w-[50%] m-auto grid grid-cols-3 gap-4 pb-[15px]">
+                    <Button
+                      variant="outline"
+                      className="w-full border-[#6d28d2] p-[15px]  hover:bg-[rgba(109,40,210,0.12)]  transition cursor-pointer"
+                    >
+                      <FaGoogle className="size-[25px]" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="w-full border-[#6d28d2] p-[15px]  hover:bg-[rgba(109,40,210,0.12)]  transition cursor-pointer"
+                    >
+                      <FaFacebook className="size-[25px] text-[#1877f2]" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="w-full border-[#6d28d2] p-[15px]  hover:bg-[rgba(109,40,210,0.12)]  transition cursor-pointer"
+                    >
+                      <FaApple className="size-[25px] " />
+                    </Button>
+                  </div>
+                  <p className="text-center text-sm py-[16px] bg-[#F6F7F9] text-[#2A2B3F] text-[16px] ">
+                    Don't have an account?{" "}
+                    <Link
+                      to={"/Signup"}
+                      className="text-[#9147ff] font-semibold underline"
+                    >
+                      Sign up
+                    </Link>
+                  </p>
+                  <p className="text-center text-sm py-[16px] bg-[#F6F7F9] text-[#2A2B3F] text-[16px] ">
+                    <a
+                      href="#"
+                      className="text-[#9147ff] font-semibold underline"
+                    >
+                      Log in with your organization
+                    </a>
+                  </p>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Signin;
